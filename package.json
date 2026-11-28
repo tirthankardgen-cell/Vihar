@@ -40,7 +40,7 @@
     "firebase-admin": "^14.5.0",
     "lucide-react": "1.65.0",
     "motion": "14.9.0",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -53,7 +53,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "10.14.0",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.4.6",
     "firebase-tools": "15.34.2",
     "sharp": "0.35.5",
     "tailwindcss": "4.3.3",

@@ -5,7 +5,7 @@ import { Timestamp } from "firebase-admin/firestore";
 import { getAdmin } from "../src/lib/firebase/admin.ts";
 import { idAction } from "../src/lib/vihar-id/service.ts";
 import { digest, secret } from "../src/lib/vihar-id/protocol.ts";
-import { getQuickPlayGame, quickPlayOrigin } from "../src/lib/quick-play.ts";
+import { getQuickPlayGame, quickPlayOrigin, releasedQuickPlayGames } from "../src/lib/quick-play.ts";
 
 if (!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST) throw new Error("Run only with Firebase Auth and Firestore emulators.");
 process.env.VIHAR_ID_EMULATOR = "true";
@@ -31,17 +31,19 @@ beforeEach(async () => {
 });
 after(async () => { await db.terminate(); await deleteApp(auth.app); });
 
-test("unreleased Quick Play cannot mint launches or receipts, even with a counterfeit community listing", async () => {
-  const gameId = "billiards";
-  assert.equal(getQuickPlayGame(gameId).release.status, "upcoming");
+test("unreleased Quick Play cannot mint launches or receipts, even with a counterfeit community listing", async (t) => {
+  const game = getQuickPlayGame("billiards"), gameId = game.id;
+  const originalRelease = game.release;
+  t.after(() => { game.release = originalRelease; });
+  game.release = { status: "upcoming" };
   await db.doc(`communityGames/${gameId}`).set({ title: "Counterfeit", url: `${origin}/play`, ownerId: player.uid, published: true, authMode: "none" });
   for (const action of ["launch", "receipt", "register", "info"]) await assert.rejects(call(action, { gameId, origin }, player.token), { code: "game_unavailable" });
   await assert.rejects(call("receipt", { gameId }, null), { code: "sign_in_required" });
   assert.equal((await db.doc(`officialGames/${gameId}/players/${player.uid}`).get()).exists, false);
 });
 
-for (const gameId of ["chess", "carrom", "paperwing", "sudoku", "dune-dash", "silk-trail", "monsoon-blocks"]) test(`${gameId}: released Quick Play keeps scoped activity, receipts, time and metrics isolated`, async () => {
-  const game = getQuickPlayGame(gameId), previous = game.release;
+for (const game of releasedQuickPlayGames()) test(`${game.id}: released Quick Play keeps scoped activity, receipts, time and metrics isolated`, async () => {
+  const gameId = game.id, previous = game.release;
   assert.equal(game.release.status, "playable");
   try {
     await assert.rejects(call("register", { gameId, origin: quickPlayOrigin }, player.token), { code: "not_owner" });

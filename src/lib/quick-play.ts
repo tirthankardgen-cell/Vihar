@@ -3,7 +3,12 @@ import type { GameCategory } from "./game-categories";
 // Confirmed by the owner and /api/games on 9 November 2026. Paths below are
 // explicit entries from that manifest, not slugs inferred from display names.
 export const quickPlayOrigin = "https://games.vihar.online";
-export const quickPlayUpdated = "2026-11-15T06:22:08.558Z";
+const november29Release = {
+  status: "playable",
+  verifiedAt: "2026-11-29T03:23:35+05:30",
+  devices: ["Desktop", "Tablet", "Phone"],
+} as const;
+export const quickPlayUpdated = november29Release.verifiedAt;
 export const quickPlayModes = {
   solo: "Solo",
   computer: "Vs computer",
@@ -131,73 +136,81 @@ const entries: readonly Entry[] = [
     id: "lantern-logic", title: "Lantern Logic", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
     embedUrl: "https://games.vihar.online/lantern-logic/play",
     description: "Read the row and column clues. Light a hidden picture, one square at a time.",
-    about: "A picture-logic puzzle on rice paper. Row and column clues describe groups of filled cells; careful deduction reveals an amber stencil. This solo game is in development.",
+    about: "A picture-logic puzzle on rice paper. Row and column clues describe groups of filled cells. Classify every square on a 5 × 5, 10 × 10 or 15 × 15 grid to reveal the stencil on a lantern.",
     artworkAlt: "Plum-lined rice-paper stencil grid with amber cells, number clues and lantern tassels outside the grid",
     instructions: ["Read each clue as a run of filled cells in that row or column.", "Keep separate runs apart with at least one empty cell.", "Mark filled and empty cells until all row and column clues agree."],
     tip: "Start with long runs that have little room to move.",
+    release: { ...november29Release, modes: ["solo"], controls: "Choose Lit, Empty or Erase, then tap a cell or drag across the grid. Arrow keys move focus, Space lights a cell, X marks it empty and Delete clears it." },
   },
   {
     id: "mosaic-shift", title: "Mosaic Shift", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
     embedUrl: "https://games.vihar.online/mosaic-shift/play",
     description: "Slide numbered ceramic tiles into place and restore a miniature mosaic.",
-    about: "A sliding-tile puzzle from an imagined ceramic studio. Move neighbours into the empty square and restore the ordered numbered design. This solo game is in development.",
+    about: "A sliding-tile puzzle from an imagined ceramic studio. Choose a 3 × 3 Miniature, 4 × 4 Studio or 5 × 5 Wall panel. Slide neighbours into the empty square until the tiles read in order and the gap sits at the bottom right.",
     artworkAlt: "Cream numbered ceramic tiles with cobalt borders, teal and terracotta floral motifs, and one dashed empty square",
     instructions: ["Slide a tile next to the empty square into that space.", "Keep rearranging the tiles until the numbered pattern is in order.", "Use the empty space to move groups of tiles without losing completed sections."],
     tip: "Work on one row at a time while keeping room to manoeuvre.",
+    release: { ...november29Release, modes: ["solo"], controls: "Tap or click a tile beside the gap to slide it. Arrow keys move focus and Enter or Space slides the focused tile. Reference shows the finished mosaic." },
   },
   {
     id: "prism-paths", title: "Prism Paths", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
     embedUrl: "https://games.vihar.online/prism-paths/play",
     description: "Turn mirrored tiles and guide a beam of light to every matching receiver.",
-    about: "An optical puzzle drawn as a clean instrument diagram. Rotate mirrors to route labelled beams around walls and into their matching receivers. This solo game is in development.",
+    about: "An optical puzzle drawn as a clean instrument diagram. Rotate mirrors to route labelled beams around walls and into their matching receivers. Choose First light, Study or Spectrum.",
     artworkAlt: "Graphite optical grid on drafting paper with slash mirrors, labelled receivers and amber and dashed blue beam paths",
     instructions: ["Trace each labelled beam from its emitter.", "Turn mirrors to redirect the beam around blocked cells.", "Light every matching receiver to complete the diagram."],
     tip: "Trace backwards from a receiver to find a useful mirror position.",
+    release: { ...november29Release, modes: ["solo"], controls: "Tap or click a mirror to turn it and see where the beam goes. On the board, use the arrow keys to focus a mirror and Enter or Space to turn it." },
   },
   {
     id: "crate-courtyard", title: "Crate Courtyard", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
     embedUrl: "https://games.vihar.online/crate-courtyard/play",
     description: "Push market crates onto their chalk marks. Think ahead; crates cannot be pulled.",
-    about: "A top-down delivery puzzle in a quiet morning market. Guide the keeper and push crates onto their targets without trapping them in a corner. This solo game is in development.",
+    about: "A top-down delivery puzzle in a quiet morning market. Guide the keeper and push crates onto their targets without trapping them in a corner. Choose Delivery, Market or Courtyard.",
     artworkAlt: "Flat limestone market map with indigo walls, rust produce crates, chalk targets and a small keeper symbol",
     instructions: ["Walk the keeper through open floor cells.", "Push a crate into the empty square beyond it; crates cannot be pulled.", "Place every crate on a target to finish the delivery."],
     tip: "Keep crates away from corners unless a target is there.",
+    release: { ...november29Release, modes: ["solo"], controls: "Use the direction buttons, arrow keys or WASD to move one step. Step toward a crate to push it into a free square. Undo lets you take back a push." },
   },
   {
     id: "tide-turn", title: "Tide Turn", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
     embedUrl: "https://games.vihar.online/tide-turn/play",
     description: "Fill, pour and empty brass vessels until their water matches the exact target.",
-    about: "A measuring puzzle using labelled brass vessels. Fill a vessel, empty it or pour until the source empties or the destination fills. Find the sequence that matches every target volume. This solo game is in development.",
+    about: "A measuring puzzle using labelled brass vessels. Fill a vessel, empty it or pour until the source empties or the destination fills. Find the sequence that matches every target volume.",
     artworkAlt: "Flat outlined brass measuring vessels with litre labels, fine ticks, target notches and crisp teal waterlines on ivory paper",
     instructions: ["Read each vessel's capacity, current volume and target volume.", "Fill or empty a vessel, or pour into another until the source is empty or the destination is full.", "Match the complete set of target volumes to finish."],
     tip: "The difference between two capacities can create a useful remainder.",
+    release: { ...november29Release, modes: ["solo"], controls: "Use a vessel’s Fill or Empty button to change its level. To transfer water, select the source, choose the destination and confirm the pour." },
   },
   {
     id: "pebble-solitaire", title: "Pebble Solitaire", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
     embedUrl: "https://games.vihar.online/pebble-solitaire/play",
     description: "Jump one river pebble over another. Finish with a single stone in the centre.",
-    about: "English peg solitaire imagined as a flat riverstone tray. The classic cross has 33 holes and begins with only the centre empty. Each orthogonal jump removes a pebble. This solo game is in development.",
+    about: "English peg solitaire imagined as a flat riverstone tray. Start with First stones or River study, or take on the full 33-hole Classic cross. Each horizontal or vertical jump removes a pebble.",
     artworkAlt: "Cross-shaped riverstone tray with 33 circular holes, dark engraved pebbles, an empty centre ring and reed strokes in the margins",
     instructions: ["Jump a pebble over an adjacent pebble into the empty hole beyond.", "Remove the jumped pebble. Moves are horizontal or vertical, never diagonal.", "Keep jumping until just one pebble remains in the centre."],
     tip: "Plan how the outer arms will feed stones back towards the centre.",
+    release: { ...november29Release, modes: ["solo"], controls: "Select a pebble, then a marked empty hole two spaces away. Use touch, a mouse, or the arrow keys and Enter on the board. Undo lets you try a different jump." },
   },
   {
     id: "rangoli-loops", title: "Rangoli Loops", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
     embedUrl: "https://games.vihar.online/rangoli-loops/play",
     description: "Follow numbered clues and draw one unbroken loop around a rangoli grid.",
-    about: "A loop-drawing logic puzzle on limestone paper. Clues count the surrounding drawn edges; the final path must form one closed loop without branches. This solo game is in development.",
+    about: "A loop-drawing logic puzzle on limestone paper. Clues count the surrounding drawn edges. Join them into one closed loop without branches, from a Doorstep puzzle to a Festival pattern.",
     artworkAlt: "Aubergine dotted clue grid and a dark chalk loop on limestone paper with rose and saffron rangoli corner motifs",
     instructions: ["Each number tells you how many of that cell's four edges belong to the loop.", "Draw edges and cross out edges you know are unused.", "Satisfy every clue with one closed loop, without branches or crossings."],
     tip: "A zero rules out all four edges around its cell.",
+    release: { ...november29Release, modes: ["solo"], controls: "Tap an edge to cycle through its marks, or choose Line, Cross or Erase and mark the edges you want. Check highlights contradictions in your drawing." },
   },
   {
     id: "orbit-breaker", title: "Orbit Breaker", genre: "Arcade", categories: ["arcade", "solo"],
     embedUrl: "https://games.vihar.online/orbit-breaker/play",
     description: "Keep a comet in play with your paddle and clear a field of celestial tiles.",
-    about: "A brick-breaking challenge drawn as a celestial instrument. Guide an aged-gold paddle, return the comet and clear glyph tiles across the star chart. This solo game is in development.",
+    about: "A brick-breaking challenge drawn as a celestial instrument. Guide an aged-gold paddle, return the comet and clear glyph tiles across five star charts. Choose Standard or Practice.",
     artworkAlt: "Flat midnight star chart with celestial glyph panels, explicit durability pips, a slim gold paddle and a cream comet",
     instructions: ["Move the paddle to return the comet into the tile field.", "Break the tiles; durability marks show which need another hit.", "Keep the comet in play and clear the stage before running out of lives."],
     tip: "Use different paddle positions to change the comet's next angle.",
+    release: { ...november29Release, modes: ["solo"], controls: "Use Launch comet or Space to serve. Steer the paddle with Left and Right, A and D, or by dragging in the control strip below the chart." },
   },
   {
     id: "billiards", title: "Billiards", genre: "Board & Table", categories: ["board-table", "simulation"],
@@ -207,6 +220,7 @@ const entries: readonly Entry[] = [
     artworkAlt: "Flat illustration of a green pool table, cue and coloured billiard balls",
     instructions: ["Use the cue ball to pocket the object balls.", "In 8-ball, clear your assigned group of solids or stripes before the 8-ball.", "Watch where the cue ball will finish, and follow the game's foul and turn rules."],
     tip: "A softer, well-placed shot can be more useful than a powerful one.",
+    release: { ...november29Release, modes: ["computer", "practice", "pass-and-play"], controls: "Aim on the table or use the Aim slider. Set Power, then choose Take shot. In a competitive rack, clear your group and select the called pocket before shooting the 8-ball." },
   },
   {
     id: "carrom", title: "Carrom", genre: "Board & Table", categories: ["board-table"],
@@ -238,6 +252,7 @@ const entries: readonly Entry[] = [
     artworkAlt: "Indigo and cream eight-by-eight checkerboard with terracotta and ivory counters and a block-print cloth border",
     instructions: ["Move your pieces diagonally along the playable squares.", "Jump over opposing pieces to capture them, following the game's capture rules.", "Reach the far side to crown a king and aim to leave your opponent without a legal move."],
     tip: "Look for the second jump before committing to the first.",
+    release: { ...november29Release, modes: ["computer", "pass-and-play"], controls: "Select a piece, then a marked destination. Use touch, a mouse, or the arrow keys and Enter. Captures are compulsory. Continue jumping with the same piece when another capture is available." },
   },
   {
     id: "chess", title: "Chess", genre: "Board & Table", categories: ["board-table"],
@@ -263,6 +278,7 @@ const entries: readonly Entry[] = [
     artworkAlt: "Flat illustration of a Connect Four grid with gold and terracotta discs",
     instructions: ["Take turns dropping a disc into an open column.", "Discs fall to the lowest empty space in that column.", "Connect four of your discs horizontally, vertically or diagonally to win."],
     tip: "The centre columns give you more directions to build a line.",
+    release: { ...november29Release, modes: ["computer", "pass-and-play"], controls: "Tap or click an open column to drop a disc, or use the arrow keys and Enter on the board. In Pass & Play, hand the device to the other player between turns." },
   },
   {
     id: "ludo", title: "Ludo", genre: "Board & Table", categories: ["board-table"],
@@ -271,8 +287,9 @@ const entries: readonly Entry[] = [
     description: "Roll, race and find your way home. Every token has a chance.",
     about: "A family favourite full of small decisions and sudden changes of fortune. Ludo mixes the luck of the die with choosing which token to move, protect or send into the chase.",
     artworkAlt: "Flat illustration of a four-colour Ludo board with tokens and a die",
-    instructions: ["Bring your tokens out of the yard according to the game's opening-roll rule.", "Move around the track and watch for captures and safe squares.", "Guide all four of your tokens into the home lane to finish."],
+    instructions: ["Roll a six to bring a token out of the yard.", "Choose an eligible token after each roll. Landing on an opponent outside a safe square sends their token back to the yard.", "Bring all four tokens home. Each needs an exact roll to finish."],
     tip: "Keeping more than one token moving gives you options on your next roll.",
+    release: { ...november29Release, modes: ["computer", "pass-and-play"], controls: "Choose your seats, then use Roll die. When you have a choice, select the token on the board or use its numbered button. Two to four players can share one device." },
   },
   {
     id: "memory-match", title: "Memory Match", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
@@ -282,6 +299,7 @@ const entries: readonly Entry[] = [
     artworkAlt: "Flat illustration of patterned cards with matching sun and leaf symbols",
     instructions: ["Turn over two cards to reveal their pictures.", "Matching pictures stay revealed; remember the positions of cards that do not match.", "Keep finding pairs until the board is clear."],
     tip: "Give each picture a name to make its position easier to remember.",
+    release: { ...november29Release, modes: ["solo", "pass-and-play"], controls: "Select two covered cards by touch or mouse, or use the arrow keys and Enter. Choose Easy, Medium or Hard. In Pass & Play, a match scores a point and earns another turn." },
   },
   {
     id: "minesweeper", title: "Minesweeper", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
@@ -291,6 +309,7 @@ const entries: readonly Entry[] = [
     artworkAlt: "Flat illustration of Minesweeper squares with number clues and small flags",
     instructions: ["Reveal squares to discover number clues.", "Each number counts the mines in the eight surrounding squares.", "Mark suspected mines and reveal every safe square to finish."],
     tip: "A flag records your guess; it does not confirm that a mine is there.",
+    release: { ...november29Release, modes: ["solo"], controls: "Choose Reveal or Flag, then select a covered square. A right-click also toggles a flag. Use the arrow keys and Enter to play from the keyboard." },
   },
   {
     id: "reversi", title: "Reversi", genre: "Board & Table", categories: ["board-table"],
@@ -300,6 +319,7 @@ const entries: readonly Entry[] = [
     artworkAlt: "Flat illustration of a green Reversi board with black and cream discs",
     instructions: ["Place a disc so that a line of opposing discs sits between it and one of your own.", "Flip all enclosed opposing discs along valid lines.", "When neither player can move, the player with more discs wins."],
     tip: "Corners cannot be flipped. Think carefully before giving one away.",
+    release: { ...november29Release, modes: ["computer", "pass-and-play"], controls: "Select a marked legal square to place a disc and flip the enclosed line. Tap or click, or use the arrow keys and Enter. The turn passes automatically if a player has no legal move." },
   },
   {
     id: "snakes-and-ladders", title: "Snakes and Ladders", genre: "Board & Table", categories: ["board-table"],
@@ -307,8 +327,9 @@ const entries: readonly Entry[] = [
     description: "A lucky climb. An unexpected slide. Keep rolling towards 100.",
     about: "A cheerful race where nobody stays ahead for long. Snakes and Ladders makes room for lucky rolls, dramatic tumbles and the pleasure of seeing what happens next.",
     artworkAlt: "Folk-art board numbered one to one hundred, with patterned snakes and bamboo ladders on warm paper",
-    instructions: ["Roll the die and move forward by the number shown.", "Land at the foot of a ladder to climb, or on a snake's head to slide.", "Reach the final square according to the game's finishing-roll rule."],
+    instructions: ["Roll the die to move forward. Any roll can bring you onto the board.", "Land at the foot of a ladder to climb, or on a snake's head to slide.", "Reach square 100 to win. If your roll would take you past it, stay where you are."],
     tip: "The next roll can change everything. Enjoy the journey to the top.",
+    release: { ...november29Release, modes: ["computer", "pass-and-play"], controls: "Choose your seats and use Roll die on your turn. The board moves your token and follows any snake or ladder you land on. Two to four players can share one device." },
   },
   {
     id: "sudoku", title: "Sudoku", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],

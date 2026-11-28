@@ -1,6 +1,6 @@
 import { helpArticles } from "@/lib/help";
 import { site } from "@/lib/site";
-import { quickPlayGames, quickPlayModes } from "@/lib/quick-play";
+import { quickPlayModes, releasedQuickPlayGames } from "@/lib/quick-play";
 export const dynamic = "force-static";
 export function GET() {
   return new Response(`# Vihar
@@ -13,7 +13,7 @@ Vihar is a game discovery and publishing platform, rooted in India and open to p
 ## Who publishes the games
 - VIHAR Originals are created by the VIHAR team. Bap Ka Rasta and Gulam Chor belong to this collection.
 - Community Games are published by independent creators and players. The Community Game badge identifies these listings; the publisher’s profile is linked when available. Community submissions are not presented as VIHAR creations.
-- Quick Play is a collection of 24 VIHAR board games, puzzles and arcade games, with new games every week. Each has its own Vihar page. Unreleased games are marked Coming soon; only verified releases can play inside that page. Game code stays on games.vihar.online.
+- Quick Play offers ${releasedQuickPlayGames().length} playable VIHAR board games, puzzles and arcade games, with new games every week. Each opens inside its own Vihar page. Game code stays on games.vihar.online.
 - Community rankings use real player ratings, with review count as the tie-breaker. Unrated games do not receive a rank. Recommendations are discovery selections, not a claim of personalized tracking.
 - Reviews include a star rating and written comments or feedback. A signed-in player must open a game from Vihar before posting a review; a community publisher cannot review their own game.
 
@@ -21,8 +21,8 @@ Vihar is a game discovery and publishing platform, rooted in India and open to p
 A community game that uses login or saved player progress must offer Sign in with Vihar ID on the studio’s own website. A game without either can start directly. All new published community games must test gameplay reporting. Account identity and game-scoped cloud saves require player approval; direct-play launch tickets permit activity only. Private activity, sessions and saves appear in the player dashboard. The SDK is available at ${site.url}/sdk/vihar-id.js.
 
 ## Playable Quick Play games
-${quickPlayGames.filter((game) => game.release.status === "playable").map((game) => `- [${game.title}](${site.url}/games/${game.id}): ${game.about} Modes: ${game.release.status === "playable" ? game.release.modes.map((mode) => quickPlayModes[mode]).join(", ") : ""}.`).join("\n")}
-These games are free browser games with guest play and no download. Signed-in launches can record account activity and enable reviews. Use Exit to Vihar or Escape to return to the game details. Private online rooms are coming soon; local Pass & Play means sharing one device.
+${releasedQuickPlayGames().map((game) => `- [${game.title}](${site.url}/games/${game.id}): ${game.about} Modes: ${game.release.status === "playable" ? game.release.modes.map((mode) => quickPlayModes[mode]).join(", ") : ""}.`).join("\n")}
+These games are free browser games with guest play and no download. Signed-in launches can record account activity and enable reviews. Use the game's Exit button to return to its details. Local Pass & Play means sharing one device.
 
 ## Step-by-step help
 ${helpArticles.map((article) => `- [${article.title}](${site.url}/help/${article.slug}): ${article.description}`).join("\n")}
