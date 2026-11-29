@@ -9,6 +9,7 @@ const icons = {
   cards: Spade,
   arcade: Gamepad2,
   "free-roam": Compass,
+  online: UsersRound,
   teamwork: UsersRound,
   simulation: SlidersHorizontal,
   solo: UserRound,

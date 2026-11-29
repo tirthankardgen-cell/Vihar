@@ -37,9 +37,13 @@ test("guest gameplay does not invent a session or require login", async () => {
 
 test("a fresh embedded guest never inherits a previous player's credential", async () => {
   const b = browser(); b.location.hash = `#vihar_launch=${"a".repeat(43)}`;
+  b.respond(() => ({ accessToken: "scoped-token", mode: "activity", username: "local_player", expiresIn: 43200 }));
   await b.sdk.resumeLaunch();
+  assert.equal(b.sdk.getPlayerHandle(), "local_player");
+  assert.equal(b.sdk.getAccessToken(), null);
   b.location.search = "?vihar_embed=1&vihar_session=new-frame-session";
   assert.equal(await b.sdk.resumeLaunch(), false);
+  assert.equal(b.sdk.getPlayerHandle(), null);
   const requests = b.requests.length;
   assert.equal((await b.sdk.startSession()).guest, true);
   assert.equal(b.requests.length, requests);

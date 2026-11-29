@@ -13,7 +13,7 @@ function httpsUrl(value: string, name: string): string {
 export const site = {
   name: "Vihar",
   tagline: "A space to play.",
-  searchUpdated: "2026-11-14T08:26:00.000Z",
+  searchUpdated: "2026-11-30T00:00:00+05:30",
   url: httpsUrl(process.env.SITE_URL || "https://vihar.online", "SITE_URL"),
   instagram: "https://www.instagram.com/vihar.world",
   email: process.env.SUPPORT_EMAIL || "contact@vihar.online",
@@ -53,6 +53,7 @@ export function pageMetadata(
   description: string,
   path: string,
   image = "/images/social-vihar.png",
+  imageAlt = `${title} — Vihar`,
 ): Metadata {
   return {
     title,
@@ -65,13 +66,13 @@ export function pageMetadata(
       url: path,
       title: `${title} | Vihar`,
       description,
-      images: [{ url: image, width: 1200, height: 630, alt: `${title} — Vihar` }],
+      images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | Vihar`,
       description,
-      images: [image],
+      images: [{ url: image, alt: imageAlt }],
     },
   };
 }

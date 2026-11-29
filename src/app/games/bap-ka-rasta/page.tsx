@@ -1,4 +1,5 @@
 import { OfficialGameReviews, OfficialPlayLink } from "@/components/game-reviews";
+import { GamePlayerStatus } from "@/components/game-player-status";
 import Image from "next/image";
 import { ViharAttribution } from "@/components/game-origin";
 import Link from "@/components/site-link";
@@ -42,7 +43,8 @@ export default function BapKaRastaPage() {
           <h1 id="bkr-title">Bap Ka<br /><span>Rasta.</span></h1>
           <p>Apna sheher. Apni sawaari.<br />Apna rasta.</p>
           <div className="bkr-hero-meta"><span><Monitor size={15} aria-hidden="true" />Browser</span><nav aria-label="Game categories"><Gamepad2 size={16} aria-hidden="true" />{featuredGame.categories.slice(0, 2).map((category) => <Link key={category} href={`/games/originals?category=${category}`}>{categoryLabel(category)}</Link>)}</nav></div>
-          <div className="bkr-hero-launch"><PlayLink /><span>Free to play · No account · Opens a new tab</span></div>
+          <div className="bkr-hero-launch"><PlayLink /><span>Free to play · Opens a new tab</span></div>
+          <GamePlayerStatus gameId="bap-ka-rasta" />
         </div>
       </section>
       <nav className="bkr-jump-nav" aria-label="Explore Bap Ka Rasta"><span>Take a look around</span><Link href="#rides">The rides</Link><Link href="#cities">The cities</Link><Link href="#characters">The people</Link><Link href="#gameplay">Gameplay</Link><Link href="#controls">Controls <ArrowRight size={14} aria-hidden="true" /></Link></nav>

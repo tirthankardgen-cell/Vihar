@@ -15,7 +15,7 @@ export type GameSource = "communityGames" | "officialGames";
 export async function ensureLaunchReceipt(gameId: string, uid: string, source: GameSource) {
   if (source === "officialGames" && getQuickPlayGame(gameId)) {
     if (getFirebase().auth.currentUser?.uid !== uid) throw new Error("Sign in again to record this game.");
-    await accountIdAction("receipt", { gameId, restore: true });
+    await accountIdAction("receipt", { gameId, restore: true }, uid);
     return;
   }
   const ref = doc(getFirebase().db, source, gameId, "players", uid);
@@ -41,7 +41,7 @@ export async function restoreGuestLaunch(gameId: string, uid: string, source: Ga
 export async function recordLaunch(gameId: string, uid: string, source: GameSource = "communityGames") {
   if (source === "officialGames" && getQuickPlayGame(gameId)) {
     if (getFirebase().auth.currentUser?.uid !== uid) throw new Error("Sign in again to record this game.");
-    await accountIdAction("receipt", { gameId });
+    await accountIdAction("receipt", { gameId }, uid);
     window.dispatchEvent(new CustomEvent("vihar:game-opened", { detail: { gameId, source } }));
     return;
   }

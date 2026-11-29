@@ -1,4 +1,5 @@
 import { OfficialGameReviews, OfficialPlayLink } from "@/components/game-reviews";
+import { GamePlayerStatus } from "@/components/game-player-status";
 import Image from "next/image";
 import { ViharAttribution } from "@/components/game-origin";
 import Link from "@/components/site-link";
@@ -8,7 +9,7 @@ import { gulamFamily, gulamScreenshots } from "@/lib/gulam-chor";
 import { pageMetadata, site } from "@/lib/site";
 import "./gulam-chor.css";
 
-const description = "Make a pair. Pick a card. Keep a straight face. Play Gulam Chor, the classic Indian family card game, in an illustrated courtyard with the virtual family. Free in your browser.";
+const description = "Play Gulam Chor online with 2–6 friends. Create a private room, share the invite, draw cards and make pairs. Whoever holds the last Jack loses.";
 export const metadata = pageMetadata("Gulam Chor — Play the family card game", description, "/games/gulam-chor", "/images/social-gulam-chor.png");
 
 export default function GulamChorPage() {
@@ -34,17 +35,18 @@ export default function GulamChorPage() {
             <span>Come, play a round<small lang="hi">आओ, एक बाज़ी हो जाए</small></span>
             <ArrowUpRight size={22} aria-hidden="true" /><span className="sr-only"> — play Gulam Chor in a new tab</span>
           </OfficialPlayLink>
-          <p className="gc-preview">A playable preview · You &amp; the virtual family</p>
+          <p className="gc-preview">Cards · Private online rooms · 2–6 players</p>
+          <GamePlayerStatus gameId="gulam-chor" />
           <a className="gc-review-link" href="#reviews-gulam-chor">★ Played already? Rate & review ↓</a>
         </div>
         <div className="gc-hero-footer"><span><Coffee size={16} aria-hidden="true" />Best served with chai.</span><p>2–6 seats <i>✦</i> 51 cards <i>✦</i> One unlucky Jack</p><span lang="hi">बस, गुलाम तुम्हारे पास न रह जाए।</span></div>
       </section>
       <section className="gc-section gc-intro" aria-labelledby="gc-baithak">
-        <div><p className="gc-eyebrow">A little luck. A lot of apne.</p><h2 id="gc-baithak">Your place in<br /><em>the baithak.</em></h2><p>A familiar courtyard, a cup of chai, and one mischievous Jack. Settle in for the card game we grew up with, brought to your browser with an illustrated family and a table full of little chances.</p><p>Choose anywhere from two to six seats. You take one; the virtual family takes the others. Pairs leave the table automatically. All you need is a little luck and a straight face.</p><a href="#gc-rules" className="gc-text-link">Learn the house rules <span aria-hidden="true">↓</span></a></div>
+        <div><p className="gc-eyebrow">A little luck. A lot of apne.</p><h2 id="gc-baithak">Your place in<br /><em>the baithak.</em></h2><p>A familiar courtyard, a cup of chai, and one mischievous Jack. Settle in for the card game we grew up with, brought to your browser with an illustrated family and a table full of little chances.</p><p>Create a private room and send the invite link or code to your friends. With two to six players seated, the host deals. Matching pairs leave the table automatically.</p><a href="#gc-rules" className="gc-text-link">Learn the house rules <span aria-hidden="true">↓</span></a></div>
         <figure className="gc-table-preview"><Image src={gulamScreenshots[0].src} alt={gulamScreenshots[0].alt} width={1280} height={720} sizes="(max-width: 767px) 90vw, 55vw" /><figcaption>Actual browser gameplay · The evening baithak</figcaption></figure>
       </section>
       <section className="gc-section gc-family-section" aria-labelledby="gc-family-title">
-        <p className="gc-eyebrow">Same table. Familiar faces.</p><h2 id="gc-family-title">Meet <em>the apne.</em></h2><p className="gc-section-lede">Your virtual company for one more round.</p>
+        <p className="gc-eyebrow">Same table. Familiar faces.</p><h2 id="gc-family-title">Meet <em>the apne.</em></h2><p className="gc-section-lede">Pick one of these illustrated avatars when you join the room.</p>
         <ul className="gc-family">{gulamFamily.map((person) => <li key={person.id}><Image src={`/images/gulam-chor/${person.id}.svg`} alt={person.alt} width={140} height={140} /><h3>{person.name} <span lang="hi">{person.hindi}</span></h3><p>{person.role}</p></li>)}</ul>
       </section>
       <section className="gc-section gc-rules-section" id="gc-rules" aria-labelledby="gc-rules-title">
@@ -62,11 +64,11 @@ export default function GulamChorPage() {
       </section>
       <section className="gc-section gc-play-notes" aria-labelledby="gc-before-play">
         <div><p className="gc-eyebrow">Make yourself at home</p><h2 id="gc-before-play">A browser.<br /><em>A little free time.</em></h2></div>
-        <div><h3>Click, or tap.</h3><p>Pick a face-down card when it’s your turn. On a phone, tap to draw. Use Table settings to choose 2–6 seats and a leisurely or quicker round.</p><h3>No download. No account needed.</h3><p>Play opens on <OfficialPlayLink id="gulam-chor">gulamchor.vihar.online ↗</OfficialPlayLink>. This preview is you against virtual players. Choose your gathering, toggle sounds, and deal another round whenever you like.</p></div>
+        <div><h3>Click, or tap.</h3><p>Pick a face-down card when it’s your turn. On a phone, tap to draw. Each friend joins from their own browser or device.</p><h3>No download. No account needed.</h3><p>Play opens on <OfficialPlayLink id="gulam-chor">gulamchor.vihar.online ↗</OfficialPlayLink>. Create or join a private room using a name and avatar. The host can deal another round once everyone is ready.</p></div>
       </section>
       <div className="gc-section gc-reviews"><OfficialGameReviews id="gulam-chor" /></div>
       <BreadcrumbData items={[{ name: "Games", path: "/games" }, { name: "Gulam Chor", path: "/games/gulam-chor" }]} />
-      <StructuredData data={{ "@context": "https://schema.org", "@type": "VideoGame", name: "Gulam Chor", description, url: `${site.url}/games/gulam-chor`, image: `${site.url}/images/social-gulam-chor.png`, genre: ["Card game", "Family"], gamePlatform: "Web browser", playMode: "SinglePlayer", applicationCategory: "Game", operatingSystem: "Any with a modern web browser", publisher: { "@id": `${site.url}/#organization` }, offers: { "@type": "Offer", price: "0", priceCurrency: "INR", url: site.gulamChorUrl }, screenshot: gulamScreenshots.map((shot) => ({ "@type": "ImageObject", contentUrl: site.url + shot.src, name: shot.title, caption: shot.caption, width: shot.width, height: shot.height })) }} />
+      <StructuredData data={{ "@context": "https://schema.org", "@type": "VideoGame", name: "Gulam Chor", description, url: `${site.url}/games/gulam-chor`, image: `${site.url}/images/social-gulam-chor.png`, genre: ["Card game", "Family"], gamePlatform: "Web browser", playMode: "MultiPlayer", numberOfPlayers: { "@type": "QuantitativeValue", minValue: 2, maxValue: 6 }, applicationCategory: "Game", operatingSystem: "Any with a modern web browser", publisher: { "@id": `${site.url}/#organization` }, offers: { "@type": "Offer", price: "0", priceCurrency: "INR", url: new URL("/play", site.gulamChorUrl).href }, screenshot: gulamScreenshots.map((shot) => ({ "@type": "ImageObject", contentUrl: site.url + shot.src, name: shot.title, caption: shot.caption, width: shot.width, height: shot.height })) }} />
     </div>
   );
 }

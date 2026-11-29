@@ -31,7 +31,7 @@ export default function FirstDriveGuide() {
 
           </div><section className="viewport-section" id="start" aria-labelledby="start-title"><h2 id="start-title">Start the playable build</h2>
             <p>Open the game from the <Link href="/games/bap-ka-rasta">Bap Ka Rasta page</Link>. It opens in its own tab; no account or installation is required. On the landing screen, select <strong>Mera Bap Ka Rasta</strong>. Choose <strong>Mumbai</strong>, then <strong>Yahin Chalao</strong>. Select the <strong>auto rickshaw</strong> and <strong>Drive Mumbai</strong>.</p>
-            <p>The other city and vehicle cards are previews. Choosing one marked Coming soon will not start a drive. Stay with Mumbai and the auto for the currently playable combination.</p>
+            <p>Mumbai also offers a turquoise scooty with its own handling. Choose the auto for the four-gear controls in this guide. The other city and vehicle cards show previews.</p>
             <p>Select <strong>Chal Chala</strong> when you are ready. This interaction also lets the browser start the game’s audio. The driver’s opening scene is skippable, so you can watch it or move straight into your drive. You can mute the speaker control if you prefer to explore quietly.</p>
           </section>
           <section className="viewport-section" id="handling" aria-labelledby="handling-title"><h2 id="handling-title">Get comfortable with the auto</h2>

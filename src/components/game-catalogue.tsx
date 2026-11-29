@@ -55,7 +55,7 @@ function Catalogue({ games, parameters }: { games: Game[]; parameters?: Pick<URL
   const hasChanges = hasFilters || sort !== "featured";
 
   const visible = games.filter((game) => {
-    const searchable = [game.title, game.genre, game.description, game.platform, ...game.categories.map(categoryLabel)].join(" ").toLowerCase();
+    const searchable = [game.title, game.genre, game.description, game.platform, ...game.categories.map(categoryLabel), ...game.tags].join(" ").toLowerCase();
     return (category === "all" || game.categories.includes(category))
       && (availability === "all" || game.status === availability)
       && terms.every((term) => searchable.includes(term));

@@ -2,6 +2,7 @@ import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { getAdmin } from "../firebase/admin";
 import { creditedMilliseconds, digest, gameOrigin, IdError, progressData, requireString, secret } from "./protocol";
 import { getQuickPlayGame } from "../quick-play";
+import { games } from "../games";
 import { assertQuickPlayRelease } from "../embedded-games";
 
 type Input = Record<string, unknown>;
@@ -34,19 +35,23 @@ function sameSite(request: Request) {
     : [allowed.origin];
   if (!origins.includes(request.headers.get("origin") || "")) throw new IdError("invalid_origin", "This action must start on Vihar.", 403);
 }
+// First-party registrations belong to the published catalogue, never Creator studio.
+function officialRegistration(title: string, url: string) {
+  return {
+    listing: { title, url, ownerId: null, published: true, authMode: "none" },
+    registration: { origin: new URL(url).origin, url, enabled: true, authMode: "none" },
+    source: "officialGames" as const,
+  };
+}
 async function game(gameId: string) {
   const official = getQuickPlayGame(gameId);
   if (official) {
     try { assertQuickPlayRelease(official); }
     catch { throw new IdError("game_unavailable", "This game is still coming soon.", 404); }
-    // Code-owned first-party registrations cannot be claimed or reconfigured
-    // through Creator studio, or shadowed by a community document with this ID.
-    return {
-      listing: { title: official.title, url: official.embedUrl, ownerId: null, published: true, authMode: "none" },
-      registration: { origin: official.allowedOrigin, url: official.embedUrl, enabled: true, authMode: "none" },
-      source: "officialGames" as const,
-    };
+    return officialRegistration(official.title, official.embedUrl);
   }
+  const standalone = games.find((entry) => !entry.collection && entry.slug === gameId);
+  if (standalone?.status === "playable") return officialRegistration(standalone.title, standalone.playUrl);
   const { db } = getAdmin();
   const [listing, registration] = await db.getAll(db.doc(`communityGames/${gameId}`), db.doc(`gameIntegrations/${gameId}`));
   if (!listing.exists) throw new IdError("game_unavailable", "This game is unavailable.", 404);
@@ -90,7 +95,7 @@ export async function idAction(action: string, input: Input, request: Request): 
     const owner = source === "communityGames" && listing.ownerId === user.uid;
     if (!listing.published && !owner) throw new IdError("game_unavailable", "This game is not published.", 404);
     if (action === "receipt") {
-      if (source !== "officialGames") throw new IdError("invalid_request", "This action is for Quick Play games.");
+      if (source !== "officialGames") throw new IdError("invalid_request", "This action is for VIHAR Originals.");
       if (input.restore !== undefined && typeof input.restore !== "boolean") throw new IdError("invalid_request", "Invalid receipt request.");
       await throttle(`receipt:${user.uid}`, 60);
       const receipt = db.doc(`officialGames/${gameId}/players/${user.uid}`);
@@ -127,11 +132,17 @@ export async function idAction(action: string, input: Input, request: Request): 
     await db.runTransaction(async (tx) => {
       const prior = (await tx.get(connectionRef)).data();
       const version = prior?.version || 0;
+      // An official launch can display the public handle. Identity and saves
+      // still require a separate identity grant. Never take a handle from input.
+      const shareHandle = action === "launch" && source === "officialGames" && input.showPlayer === true;
+      const profile = shareHandle ? (await tx.get(db.doc(`profiles/${user.uid}`))).data() : null;
+      const username = typeof profile?.username === "string" && /^[a-z][a-z0-9_]{2,19}$/.test(profile.username) ? profile.username : null;
       tx.set(connectionRef, { title: listing.title, source, origin: registration.origin, version, connected: true, updatedAt: Timestamp.now() });
-      tx.create(db.doc(`gameCodes/${digest(code)}`), { uid: user.uid, gameId, source, origin: registration.origin, mode, challenge, version, expiresAt: expires(60_000) });
+      tx.create(db.doc(`gameCodes/${digest(code)}`), { uid: user.uid, gameId, source, origin: registration.origin, mode, challenge, version, ...(username ? { username } : {}), expiresAt: expires(60_000) });
     });
     if (action === "launch") {
       const url = new URL(listing.url);
+      if (source === "officialGames" && !getQuickPlayGame(gameId)) url.searchParams.set("vihar_play", "1");
       // Preserve hash routers; the SDK removes only the appended ticket suffix.
       url.hash = `${url.hash.slice(1)}${url.hash ? "&" : ""}vihar_launch=${code}`;
       return { url: url.href };
@@ -151,7 +162,7 @@ export async function idAction(action: string, input: Input, request: Request): 
       if (!connection?.connected || connection.version !== stored.version) throw new IdError("connection_revoked", "The player disconnected this game.", 401);
       tx.delete(ref);
       tx.create(db.doc(`gameTokens/${digest(token)}`), { uid: stored.uid, gameId, source: stored.source || "communityGames", origin: stored.origin, mode: stored.mode, version: stored.version, expiresAt: expires(lifetime) });
-      return { mode: stored.mode };
+      return { mode: stored.mode, ...(stored.source === "officialGames" && stored.username ? { username: stored.username } : {}) };
     });
     return { accessToken: token, tokenType: "Bearer", expiresIn: lifetime / 1000, ...result };
   }

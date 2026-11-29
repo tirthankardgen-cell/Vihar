@@ -45,7 +45,7 @@ export const rides = [
     "name": "Dio-style scooter",
     "line": "Chhoti sawaari. Full azaadi.",
     "type": "City scooter",
-    "playable": false,
+    "playable": true,
     "alt": "Turquoise Dio-style scooter model with sculpted apron and stepped saddle"
   },
   {

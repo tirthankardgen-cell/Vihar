@@ -1,12 +1,13 @@
 import { site } from "@/lib/site";
 import type { GameCategory } from "@/lib/game-categories";
-import { quickPlayGames } from "./quick-play";
+import { quickPlayGames, quickPlayLabels } from "./quick-play";
 
 type GameBase = {
   slug: string;
   title: string;
   description: string;
   genre: string;
+  tags: readonly string[];
   categories: readonly GameCategory[];
   platform: "Browser";
   artwork: string;
@@ -28,6 +29,7 @@ export const games: Game[] = [
     description:
       "Your city. Your ride. Your own way. A free-roaming browser game.",
     genre: "Driving · Exploration",
+    tags: ["Driving", "Free roam", "Solo"],
     categories: ["free-roam", "solo", "arcade", "simulation"],
     platform: "Browser",
     artwork: "/images/bap-ka-rasta-cover.webp",
@@ -43,18 +45,19 @@ export const games: Game[] = [
     description:
       "Make a pair. Pick a card. Keep a straight face. A little luck, a lot of apne.",
     genre: "Cards · Family",
-    categories: ["cards", "solo"],
+    categories: ["cards", "online"],
+    tags: ["Cards", "Online rooms", "2–6 players"],
     platform: "Browser",
     artwork: "/images/gulam-chor/landing.webp",
     artworkAlt: "Gulam Chor's illustrated Indian courtyard with its Hindi title and an invitation to play a round",
     artworkLabel: "Game artwork",
     status: "playable",
     availability: "Early playable build",
-    playUrl: site.gulamChorUrl,
+    playUrl: new URL("/play", site.gulamChorUrl).href,
   },
   ...quickPlayGames.map((game): Game => ({
     slug: game.id, title: game.title, description: game.description,
-    genre: game.genre, categories: game.categories, platform: "Browser",
+    genre: game.genre, tags: quickPlayLabels(game), categories: game.categories, platform: "Browser",
     collection: game.collection, artwork: game.artwork, artworkAlt: game.artworkAlt,
     artworkLabel: "Game illustration",
     ...(game.release.status === "playable"

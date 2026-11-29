@@ -16,7 +16,6 @@ const discoveryUpdated = "2026-11-08T00:00:00+05:30";
 const discoveryPages = new Set(["/", "/games", "/games/originals", "/games/community", "/games/bap-ka-rasta", "/games/gulam-chor", "/about", "/help", "/site-map"]);
 const updatedContent = new Set(["/", "/games", "/games/bap-ka-rasta", galleryPath, "/guides/bap-ka-rasta-first-drive", "/about", "/help", "/site-map", "/privacy", "/terms"]);
 const creatorUpdated = "2026-11-03T10:43:58+00:00";
-const gulamUpdated = "2026-11-05T00:00:00+05:30";
 
 const pageImages: Record<string, readonly string[]> = {
   "/": [
@@ -46,8 +45,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...discoveryHints,
     ...(path.startsWith("/help/") ? { lastModified: helpUpdated } : {}),
     images: pageImages[path]?.map((image) => site.url + image),
-    ...(discoveryPages.has(path) ? { lastModified: ["/", "/games", "/games/community", "/site-map"].includes(path) ? latestDiscovery : discoveryUpdated } : path === "/games/gulam-chor" ? { lastModified: gulamUpdated } : updatedContent.has(path) ? { lastModified: ["/games/bap-ka-rasta", galleryPath, "/guides/bap-ka-rasta-first-drive"].includes(path) ? "2026-11-03T00:00:00+05:30" : creatorUpdated } : {}),
-    ...(["/games/quick-play", "/games/originals", "/about", "/help"].includes(path) ? { lastModified: contentUpdated } : {}),
-    ...Object.fromEntries(quickPlayGames.filter((game) => path === `/games/${game.id}` && game.release.status === "playable").map((game) => ["lastModified", game.release.status === "playable" ? game.release.verifiedAt : quickPlayUpdated])),
+    ...(discoveryPages.has(path) ? { lastModified: ["/", "/games", "/games/community", "/site-map"].includes(path) ? latestDiscovery : discoveryUpdated } : updatedContent.has(path) ? { lastModified: ["/games/bap-ka-rasta", galleryPath, "/guides/bap-ka-rasta-first-drive"].includes(path) ? "2026-11-03T00:00:00+05:30" : creatorUpdated } : {}),
+    ...(["/games/quick-play", "/games/originals", "/games/gulam-chor", "/games/bap-ka-rasta", "/about", "/help"].includes(path) ? { lastModified: contentUpdated } : {}),
+    ...(quickPlayGames.some((game) => path === `/games/${game.id}` && game.release.status === "playable") ? { lastModified: quickPlayUpdated } : {}),
   })), ...community.map((game) => ({ url: `${site.url}/community/${game.id}`, ...discoveryHints, lastModified: game.updatedAt, images: [...new Set([game.coverUrl, ...(game.screenshots ?? [])].filter((url): url is string => !!url && url.startsWith("https://")))] }))];
 }

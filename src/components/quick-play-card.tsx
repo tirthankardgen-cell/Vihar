@@ -15,7 +15,7 @@ export function QuickPlayCard({ game, eager = false }: { game: QuickPlayGame; ea
         <Image src={game.artwork} alt={game.artworkAlt} fill loading={eager ? "eager" : "lazy"} sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 410px" />
         <span className={`${styles.status} ${game.release.status === "playable" ? styles.playable : ""}`}>{game.release.status === "playable" ? "Play here" : "Coming soon"}</span>
       </div>
-      <div className={styles.cardCopy}><span className={styles.genre}>{game.visual.name}</span><h3>{game.title}<ArrowUpRight size={19} aria-hidden="true" /></h3><p>{game.description}</p>
+      <div className={styles.cardCopy}><span className={styles.genre}>{game.tags.join(" · ")}</span><h3>{game.title}<ArrowUpRight size={19} aria-hidden="true" /></h3><p>{game.description}</p>
         {game.release.status === "playable" && <div className={styles.modes}>{game.release.modes.map((mode) => <span key={mode}>{quickPlayModes[mode]}</span>)}</div>}
       </div>
     </Link>

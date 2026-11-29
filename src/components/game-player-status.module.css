@@ -1,0 +1,2 @@
+.player { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .8em; margin-block: .75rem; font: 500 .84rem/1.55 var(--font-dm-sans), sans-serif; color: inherit; overflow-wrap: anywhere; }
+.player a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }

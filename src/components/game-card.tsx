@@ -3,7 +3,6 @@ import { RatingBadge } from "@/components/rating-badge";
 import Image from "next/image";
 import Link from "@/components/site-link";
 import { ArrowUpRight } from "lucide-react";
-import { categoryLabel } from "@/lib/game-categories";
 import type { Game } from "@/lib/games";
 
 export function GameCard({ game, eager = false }: { game: Game; eager?: boolean }) {
@@ -19,7 +18,7 @@ export function GameCard({ game, eager = false }: { game: Game; eager?: boolean 
         </div>
         <RatingBadge id={game.slug} source="officialGames" upcoming={game.status !== "playable"} />
         <div className="game-card-content">
-          <p className="game-card-category">{game.categories.length ? game.categories.slice(0, 2).map(categoryLabel).join(" · ") : game.genre}</p>
+          <p className="game-card-category">{game.tags.slice(0, 2).join(" · ")}</p>
           <h3>{game.title}</h3>
           <p className="game-card-description">{game.description}</p>
         </div>

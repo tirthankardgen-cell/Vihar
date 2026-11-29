@@ -25,7 +25,7 @@ const call = (action, input, token, requestOrigin = base) => idAction(action, in
 before(async () => { [owner, player, stranger] = await Promise.all([createAccount("owner"), createAccount("player"), createAccount("stranger")]); });
 beforeEach(async () => {
   await fetch(`http://${process.env.FIRESTORE_EMULATOR_HOST}/emulator/v1/projects/demo-vihar/databases/(default)/documents`, { method: "DELETE" });
-  for (const account of [owner, player, stranger]) await db.doc(`profiles/${account.uid}`).set({ uid: account.uid, username: `player_${account.uid.slice(0, 5)}`, displayName: "Test player", avatarId: "sun" });
+  for (const account of [owner, player, stranger]) await db.doc(`profiles/${account.uid}`).set({ uid: account.uid, username: `player_${account.uid.slice(0, 5).toLowerCase()}`, displayName: "Test player", avatarId: "sun" });
   await db.doc("communityGames/test-game").set({ title: "Test Game", url: `${origin}/play`, ownerId: owner.uid, published: true, authMode: "vihar-id" });
   await call("register", { gameId: "test-game", origin }, owner.token);
 });
@@ -78,6 +78,28 @@ for (const game of releasedQuickPlayGames()) test(`${game.id}: released Quick Pl
     await assert.rejects(call("launch", { gameId }, player.token), { code: "game_unavailable" });
   } finally { game.release = previous; }
 });
+test("only opted-in official games receive the current player's public handle", async () => {
+  const username = (await db.doc(`profiles/${player.uid}`).get()).data().username;
+  for (const [gameId, showPlayer, expected] of [
+    ["chess", true, username], ["bap-ka-rasta", true, username], ["gulam-chor", true, username],
+    ["chess", false, undefined], ["test-game", true, undefined],
+  ]) {
+    const launch = await call("launch", { gameId, showPlayer }, player.token);
+    const url = new URL(launch.url);
+    assert(!url.href.includes(username)); assert(!url.href.includes(player.uid));
+    const result = await call("token", { gameId, code: url.hash.split("=")[1] }, null, url.origin);
+    assert.equal(result.username, expected);
+    assert.equal(result.sub, undefined); assert.equal(result.uid, undefined); assert.equal(result.email, undefined);
+    await assert.rejects(call("me", { gameId }, result.accessToken, url.origin), { code: "identity_required" });
+    if (["bap-ka-rasta", "gulam-chor"].includes(gameId)) {
+      const sessionId = secret();
+      await call("session", { gameId, sessionId, operation: "start" }, result.accessToken, url.origin);
+      await call("session", { gameId, sessionId, operation: "end", sequence: 1, elapsedMs: 0 }, result.accessToken, url.origin);
+      assert.equal((await db.doc(`players/${player.uid}/gameStats/${gameId}`).get()).data().source, "officialGames");
+    }
+  }
+});
+
 async function identity(account = player, gameId = "test-game") {
   const verifier = secret();
   const code = await call("authorize", { gameId, origin, challenge: digest(verifier) }, account.token);

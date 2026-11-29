@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import sharp from "sharp";
-import { quickPlayGames } from "../src/lib/quick-play.ts";
+import { quickPlayGames, quickPlayUpdated } from "../src/lib/quick-play.ts";
 
 // Exercise the built HTTP site, including assets and links, rather than its source.
 // The private server is stopped even when an assertion fails.
@@ -17,7 +17,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const base = "http://127.0.0.1:" + (process.env.VERIFY_PORT || "4179");
 const canonical = new URL(process.env.SITE_URL || "https://vihar.online");
 const gameUrl = process.env.BAP_KA_RASTA_URL || "https://rasta.vihar.online";
-const gulamUrl = process.env.GULAM_CHOR_URL || "https://gulamchor.vihar.online";
+const gulamUrl = new URL("/play", process.env.GULAM_CHOR_URL || "https://gulamchor.vihar.online").href;
 const email = process.env.SUPPORT_EMAIL || "contact@vihar.online";
 const preview = process.env.VERCEL_ENV === "preview";
 const guidePath = "/guides/bap-ka-rasta-first-drive";
@@ -302,7 +302,7 @@ try {
   }
   const gulamEntry = sitemapEntries.find((entry) => entry.includes(`<loc>${canonical.origin}/games/gulam-chor</loc>`));
   assert(gulamEntry, "The playable Gulam Chor page must be discoverable");
-  assert(gulamEntry.includes("<lastmod>2026-11-08T00:00:00+05:30</lastmod>"), "Preserve the actual game-content date, not the request date");
+  assert(gulamEntry.includes(`<lastmod>${quickPlayUpdated}</lastmod>`), "Preserve the actual game-content date, not the request date");
   assert(gulamEntry.includes("/images/social-gulam-chor.png"), "Gulam Chor sharing artwork is discoverable");
   assert(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'), "Image sitemap namespace");
   const imageLocations = [...sitemap.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map((match) => new URL(decode(match[1])));
@@ -336,7 +336,8 @@ try {
   const gulamSchema = [...gulam.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .map((match) => JSON.parse(match[1])).find((data) => data["@type"] === "VideoGame");
   assert.equal(gulamSchema?.offers.url, gulamUrl, "Gulam Chor game schema must use its own play destination");
-  assert.equal(gulamSchema?.playMode, "SinglePlayer", "Virtual family preview must describe the supported player mode");
+  assert.equal(gulamSchema?.playMode, "MultiPlayer", "The live game uses private online rooms");
+  assert.deepEqual(gulamSchema.numberOfPlayers, { "@type": "QuantitativeValue", minValue: 2, maxValue: 6 });
   assert.equal(gulamSchema?.screenshot.length, 2, "Gulam Chor needs desktop and mobile gameplay captures");
   for (const shot of gulamSchema.screenshot) {
     assert(gulam.includes(`href="${new URL(shot.contentUrl).pathname}"`), "Gameplay screenshots need full-size links");

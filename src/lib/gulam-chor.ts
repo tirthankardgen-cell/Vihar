@@ -9,6 +9,6 @@ export const gulamFamily = [
 ] as const;
 
 export const gulamScreenshots = [
-  { src: "/images/gulam-chor/table.webp", title: "The evening baithak", alt: "Actual Gulam Chor desktop gameplay with Dadi, Meera and Raju around a green patterned table, hidden cards to draw, and your hand below", caption: "Actual browser gameplay · You and three virtual family players.", width: 1280, height: 720 },
-  { src: "/images/gulam-chor/table-mobile.webp", title: "A little round, on your phone", alt: "Actual Gulam Chor mobile gameplay with the virtual family, a fan of face-down cards and your hand", caption: "Actual browser gameplay · Touch controls at phone width.", width: 390, height: 844 },
+  { src: "/images/gulam-chor/table.webp", title: "The evening baithak", alt: "Actual Gulam Chor desktop gameplay with Dadi, Meera and Raju around a green patterned table, hidden cards to draw, and your hand below", caption: "Earlier solo build · A round with the illustrated family.", width: 1280, height: 720 },
+  { src: "/images/gulam-chor/table-mobile.webp", title: "A little round, on your phone", alt: "Actual Gulam Chor mobile gameplay with the virtual family, a fan of face-down cards and your hand", caption: "Earlier solo build · Touch controls at phone width.", width: 390, height: 844 },
 ] as const;

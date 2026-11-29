@@ -4,6 +4,7 @@ export const gameCategories = [
   { id: "cards", label: "Cards" },
   { id: "arcade", label: "Arcade" },
   { id: "free-roam", label: "Free roam" },
+  { id: "online", label: "Online multiplayer" },
   { id: "teamwork", label: "Teamwork" },
   { id: "simulation", label: "Simulation" },
   { id: "solo", label: "Solo" },

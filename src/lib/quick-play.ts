@@ -8,7 +8,7 @@ const november29Release = {
   verifiedAt: "2026-11-29T03:23:35+05:30",
   devices: ["Desktop", "Tablet", "Phone"],
 } as const;
-export const quickPlayUpdated = november29Release.verifiedAt;
+export const quickPlayUpdated = "2026-11-30T00:00:00+05:30";
 export const quickPlayModes = {
   solo: "Solo",
   computer: "Vs computer",
@@ -37,6 +37,7 @@ export type QuickPlayGame = {
   about: string;
   genre: "Board & Table" | "Puzzles & Quick Play" | "Arcade";
   categories: readonly GameCategory[];
+  tags: readonly string[];
   source: "officialGames";
   collection: "quick-play";
   embedUrl: string;
@@ -81,7 +82,7 @@ const visuals: Record<string, QuickPlayGame["visual"]> = {
 };
 const entries: readonly Entry[] = [
   {
-    id: "paperwing", title: "Paperwing", genre: "Arcade", categories: ["arcade", "solo"],
+    id: "paperwing", title: "Paperwing", genre: "Arcade", categories: ["arcade", "solo"], tags: ["Flight", "Obstacle course"],
     embedUrl: "https://games.vihar.online/paperwing/play",
     description: "A little paper. A lot of sky. Tap your folded swallow through the airmail openings.",
     about: "Find a flying rhythm with an original paper swallow. Play opens straight into a fresh flight; click Paperwing to choose Standard or Practice. Practice offers wider openings and a gentler speed rise. Each passed gate earns one point, while moving shutters and wax-seal hazards bring new challenges as the sky gets quicker. A collision ends the flight. Personal records and paused flights save on this device when browser storage is available. No download or account is required.",
@@ -91,7 +92,7 @@ const entries: readonly Entry[] = [
     release: { status: "playable", verifiedAt: "2026-11-14T16:10:00.000Z", modes: ["solo"], devices: ["Desktop", "Tablet", "Phone"], controls: "Tap or click the sky, or press Space, Up or W to flap. Choose Standard or Practice. Pause and resume with the game controls; hidden tabs pause the flight. Exit to Vihar returns to this page. Saved flights and personal bests stay on this device when storage is available." },
   },
   {
-    id: "silk-trail", title: "Silk Trail", genre: "Arcade", categories: ["arcade", "solo"],
+    id: "silk-trail", title: "Silk Trail", genre: "Arcade", categories: ["arcade", "solo"], tags: ["Snake", "Grid movement"],
     embedUrl: "https://games.vihar.online/silk-trail/play",
     description: "Guide a stitched garden snake. Gather leaves and leave yourself room to turn.",
     about: "A classic growing-snake challenge woven into a Silk Garden. Choose Calm, Flow or Swift and guide a mulberry-green snake around a 20 × 20 panel. Each leaf earns one point and lengthens your trail; the walls and your own body end the run. Start and Resume use a three-count countdown. Optional device saves return paused and keep a separate personal best for each pace. Sound effects and original music have independent controls. No account or download is required.",
@@ -105,7 +106,7 @@ const entries: readonly Entry[] = [
     },
   },
   {
-    id: "monsoon-blocks", title: "Monsoon Blocks", genre: "Arcade", categories: ["arcade", "solo"],
+    id: "monsoon-blocks", title: "Monsoon Blocks", genre: "Arcade", categories: ["arcade", "solo"], tags: ["Falling blocks", "Line clearing"],
     embedUrl: "https://games.vihar.online/monsoon-blocks/play",
     description: "Arrange falling glass swatches. Clear a row and make room for the next shape.",
     about: "Seven patterned falling shapes meet a Rain Window with ten columns and twenty rows. Choose Standard or the slower Practice preset, fit the glass swatches into complete rows, and plan with three upcoming shapes and a hold slot. Row clears raise your score and gradually increase the pace. A blocked spawn or a shape locking above the window ends the run. Optional device saves return paused and keep separate mode records. Glass sounds and original music have independent controls. No account or download is required.",
@@ -119,7 +120,7 @@ const entries: readonly Entry[] = [
     },
   },
   {
-    id: "dune-dash", title: "Dune Dash", genre: "Arcade", categories: ["arcade", "solo"],
+    id: "dune-dash", title: "Dune Dash", genre: "Arcade", categories: ["arcade", "solo"], tags: ["Endless runner", "Jump and duck"],
     embedUrl: "https://games.vihar.online/dune-dash/play",
     description: "Run the desert horizon. Help a little fox jump and duck past the next obstacle.",
     about: "An original rust fox runs across a sand-paper field guide. Jump hand-cut sandstone and duck beneath ink swifts, with the full horizon visible on every screen. Endless gradually gets faster; Practice keeps a gentler, fixed pace. One collision ends the run, and distance sets the score. Optional device saves restore paused, and each mode keeps its own local best when browser storage is available. Music and sound effects have separate controls and start off. No account or download is required.",
@@ -133,7 +134,7 @@ const entries: readonly Entry[] = [
     },
   },
   {
-    id: "lantern-logic", title: "Lantern Logic", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
+    id: "lantern-logic", title: "Lantern Logic", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"], tags: ["Nonogram", "Picture logic"],
     embedUrl: "https://games.vihar.online/lantern-logic/play",
     description: "Read the row and column clues. Light a hidden picture, one square at a time.",
     about: "A picture-logic puzzle on rice paper. Row and column clues describe groups of filled cells. Classify every square on a 5 × 5, 10 × 10 or 15 × 15 grid to reveal the stencil on a lantern.",
@@ -143,7 +144,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["solo"], controls: "Choose Lit, Empty or Erase, then tap a cell or drag across the grid. Arrow keys move focus, Space lights a cell, X marks it empty and Delete clears it." },
   },
   {
-    id: "mosaic-shift", title: "Mosaic Shift", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
+    id: "mosaic-shift", title: "Mosaic Shift", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"], tags: ["Sliding tiles", "Number puzzle"],
     embedUrl: "https://games.vihar.online/mosaic-shift/play",
     description: "Slide numbered ceramic tiles into place and restore a miniature mosaic.",
     about: "A sliding-tile puzzle from an imagined ceramic studio. Choose a 3 × 3 Miniature, 4 × 4 Studio or 5 × 5 Wall panel. Slide neighbours into the empty square until the tiles read in order and the gap sits at the bottom right.",
@@ -153,7 +154,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["solo"], controls: "Tap or click a tile beside the gap to slide it. Arrow keys move focus and Enter or Space slides the focused tile. Reference shows the finished mosaic." },
   },
   {
-    id: "prism-paths", title: "Prism Paths", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
+    id: "prism-paths", title: "Prism Paths", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"], tags: ["Mirrors", "Light paths"],
     embedUrl: "https://games.vihar.online/prism-paths/play",
     description: "Turn mirrored tiles and guide a beam of light to every matching receiver.",
     about: "An optical puzzle drawn as a clean instrument diagram. Rotate mirrors to route labelled beams around walls and into their matching receivers. Choose First light, Study or Spectrum.",
@@ -163,7 +164,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["solo"], controls: "Tap or click a mirror to turn it and see where the beam goes. On the board, use the arrow keys to focus a mirror and Enter or Space to turn it." },
   },
   {
-    id: "crate-courtyard", title: "Crate Courtyard", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
+    id: "crate-courtyard", title: "Crate Courtyard", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"], tags: ["Sokoban", "Box pushing"],
     embedUrl: "https://games.vihar.online/crate-courtyard/play",
     description: "Push market crates onto their chalk marks. Think ahead; crates cannot be pulled.",
     about: "A top-down delivery puzzle in a quiet morning market. Guide the keeper and push crates onto their targets without trapping them in a corner. Choose Delivery, Market or Courtyard.",
@@ -173,7 +174,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["solo"], controls: "Use the direction buttons, arrow keys or WASD to move one step. Step toward a crate to push it into a free square. Undo lets you take back a push." },
   },
   {
-    id: "tide-turn", title: "Tide Turn", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
+    id: "tide-turn", title: "Tide Turn", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"], tags: ["Water pouring", "Logic"],
     embedUrl: "https://games.vihar.online/tide-turn/play",
     description: "Fill, pour and empty brass vessels until their water matches the exact target.",
     about: "A measuring puzzle using labelled brass vessels. Fill a vessel, empty it or pour until the source empties or the destination fills. Find the sequence that matches every target volume.",
@@ -183,7 +184,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["solo"], controls: "Use a vessel’s Fill or Empty button to change its level. To transfer water, select the source, choose the destination and confirm the pour." },
   },
   {
-    id: "pebble-solitaire", title: "Pebble Solitaire", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
+    id: "pebble-solitaire", title: "Pebble Solitaire", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"], tags: ["Peg solitaire", "Jump puzzle"],
     embedUrl: "https://games.vihar.online/pebble-solitaire/play",
     description: "Jump one river pebble over another. Finish with a single stone in the centre.",
     about: "English peg solitaire imagined as a flat riverstone tray. Start with First stones or River study, or take on the full 33-hole Classic cross. Each horizontal or vertical jump removes a pebble.",
@@ -193,7 +194,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["solo"], controls: "Select a pebble, then a marked empty hole two spaces away. Use touch, a mouse, or the arrow keys and Enter on the board. Undo lets you try a different jump." },
   },
   {
-    id: "rangoli-loops", title: "Rangoli Loops", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
+    id: "rangoli-loops", title: "Rangoli Loops", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"], tags: ["Loop drawing", "Number clues"],
     embedUrl: "https://games.vihar.online/rangoli-loops/play",
     description: "Follow numbered clues and draw one unbroken loop around a rangoli grid.",
     about: "A loop-drawing logic puzzle on limestone paper. Clues count the surrounding drawn edges. Join them into one closed loop without branches, from a Doorstep puzzle to a Festival pattern.",
@@ -203,7 +204,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["solo"], controls: "Tap an edge to cycle through its marks, or choose Line, Cross or Erase and mark the edges you want. Check highlights contradictions in your drawing." },
   },
   {
-    id: "orbit-breaker", title: "Orbit Breaker", genre: "Arcade", categories: ["arcade", "solo"],
+    id: "orbit-breaker", title: "Orbit Breaker", genre: "Arcade", categories: ["arcade", "solo"], tags: ["Brick breaker", "Paddle"],
     embedUrl: "https://games.vihar.online/orbit-breaker/play",
     description: "Keep a comet in play with your paddle and clear a field of celestial tiles.",
     about: "A brick-breaking challenge drawn as a celestial instrument. Guide an aged-gold paddle, return the comet and clear glyph tiles across five star charts. Choose Standard or Practice.",
@@ -213,7 +214,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["solo"], controls: "Use Launch comet or Space to serve. Steer the paddle with Left and Right, A and D, or by dragging in the control strip below the chart." },
   },
   {
-    id: "billiards", title: "Billiards", genre: "Board & Table", categories: ["board-table", "simulation"],
+    id: "billiards", title: "Billiards", genre: "Board & Table", categories: ["board-table", "simulation"], tags: ["Pool", "Cue sports"],
     embedUrl: "https://games.vihar.online/billiards/play",
     description: "Find the angle. Set up the next shot. Make every pocket count.",
     about: "A game of touch, angles and a little patience. Billiards brings the familiar rhythm of the pool table to Quick Play, where a careful shot can leave you perfectly placed for the next one.",
@@ -223,7 +224,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["computer", "practice", "pass-and-play"], controls: "Aim on the table or use the Aim slider. Set Power, then choose Take shot. In a competitive rack, clear your group and select the called pocket before shooting the 8-ball." },
   },
   {
-    id: "carrom", title: "Carrom", genre: "Board & Table", categories: ["board-table"],
+    id: "carrom", title: "Carrom", genre: "Board & Table", categories: ["board-table"], tags: ["Disc flicking", "Tabletop"],
     artwork: "/images/quick-play/styles/carrom-veranda-club.webp",
     embedUrl: "https://games.vihar.online/carrom/play",
     description: "Play Carrom free in your browser. Choose a computer challenge, practise your aim or share the board with a friend.",
@@ -245,7 +246,7 @@ const entries: readonly Entry[] = [
     },
   },
   {
-    id: "checkers", title: "Checkers", genre: "Board & Table", categories: ["board-table"],
+    id: "checkers", title: "Checkers", genre: "Board & Table", categories: ["board-table"], tags: ["Strategy", "Draughts"],
     embedUrl: "https://games.vihar.online/checkers/play",
     description: "Take the diagonal. Spot the jump. Turn a small move into a big advantage.",
     about: "Easy to recognise and rewarding to think through. Checkers turns a board of simple pieces into a contest of timing, trades and carefully protected diagonals.",
@@ -255,7 +256,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["computer", "pass-and-play"], controls: "Select a piece, then a marked destination. Use touch, a mouse, or the arrow keys and Enter. Captures are compulsory. Continue jumping with the same piece when another capture is available." },
   },
   {
-    id: "chess", title: "Chess", genre: "Board & Table", categories: ["board-table"],
+    id: "chess", title: "Chess", genre: "Board & Table", categories: ["board-table"], tags: ["Strategy", "Checkmate"],
     artwork: "/images/quick-play/styles/chess-neem-courtyard.webp",
     embedUrl: "https://games.vihar.online/chess/play",
     description: "A quiet board. A clever plan. A new story with every move.",
@@ -271,7 +272,7 @@ const entries: readonly Entry[] = [
     },
   },
   {
-    id: "connect-four", title: "Connect Four", genre: "Board & Table", categories: ["board-table"],
+    id: "connect-four", title: "Connect Four", genre: "Board & Table", categories: ["board-table"], tags: ["Strategy", "Four in a row"],
     embedUrl: "https://games.vihar.online/connect-four/play",
     description: "Drop a disc. Build a line. Keep one eye on the next move.",
     about: "A small board with plenty of room for a surprise. Connect Four is a race to build your own line while noticing the one your opponent is quietly setting up.",
@@ -281,7 +282,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["computer", "pass-and-play"], controls: "Tap or click an open column to drop a disc, or use the arrow keys and Enter on the board. In Pass & Play, hand the device to the other player between turns." },
   },
   {
-    id: "ludo", title: "Ludo", genre: "Board & Table", categories: ["board-table"],
+    id: "ludo", title: "Ludo", genre: "Board & Table", categories: ["board-table"], tags: ["Dice", "Token racing"],
     artwork: "/images/quick-play/styles/ludo-family-courtyard.webp",
     embedUrl: "https://games.vihar.online/ludo/play",
     description: "Roll, race and find your way home. Every token has a chance.",
@@ -292,7 +293,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["computer", "pass-and-play"], controls: "Choose your seats, then use Roll die. When you have a choice, select the token on the board or use its numbered button. Two to four players can share one device." },
   },
   {
-    id: "memory-match", title: "Memory Match", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
+    id: "memory-match", title: "Memory Match", genre: "Puzzles & Quick Play", categories: ["puzzles", "cards", "solo"], tags: ["Cards", "Matching pairs"],
     embedUrl: "https://games.vihar.online/memory-match/play",
     description: "Turn two cards. Find a pair. See what a little attention can do.",
     about: "A gentle test of observation that grows more satisfying with each remembered pair. Memory Match invites you to slow down, notice the patterns and put a scattered board back together.",
@@ -302,7 +303,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["solo", "pass-and-play"], controls: "Select two covered cards by touch or mouse, or use the arrow keys and Enter. Choose Easy, Medium or Hard. In Pass & Play, a match scores a point and earns another turn." },
   },
   {
-    id: "minesweeper", title: "Minesweeper", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
+    id: "minesweeper", title: "Minesweeper", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"], tags: ["Deduction", "Number clues"],
     embedUrl: "https://games.vihar.online/minesweeper/play",
     description: "Read the numbers. Follow the clues. Uncover a safe way through.",
     about: "A puzzle of deduction, one square at a time. Minesweeper asks you to connect the clues around each hidden space and decide what you know before taking another step.",
@@ -312,7 +313,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["solo"], controls: "Choose Reveal or Flag, then select a covered square. A right-click also toggles a flag. Use the arrow keys and Enter to play from the keyboard." },
   },
   {
-    id: "reversi", title: "Reversi", genre: "Board & Table", categories: ["board-table"],
+    id: "reversi", title: "Reversi", genre: "Board & Table", categories: ["board-table"], tags: ["Strategy", "Disc flipping"],
     embedUrl: "https://games.vihar.online/reversi/play",
     description: "Frame a line. Flip the discs. Change the shape of the game.",
     about: "Every move can turn the board around. Reversi is a contest of position and patience, where having the most discs early is not always the strongest place to be.",
@@ -322,7 +323,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["computer", "pass-and-play"], controls: "Select a marked legal square to place a disc and flip the enclosed line. Tap or click, or use the arrow keys and Enter. The turn passes automatically if a player has no legal move." },
   },
   {
-    id: "snakes-and-ladders", title: "Snakes and Ladders", genre: "Board & Table", categories: ["board-table"],
+    id: "snakes-and-ladders", title: "Snakes and Ladders", genre: "Board & Table", categories: ["board-table"], tags: ["Dice", "Race to 100"],
     embedUrl: "https://games.vihar.online/snakes-and-ladders/play",
     description: "A lucky climb. An unexpected slide. Keep rolling towards 100.",
     about: "A cheerful race where nobody stays ahead for long. Snakes and Ladders makes room for lucky rolls, dramatic tumbles and the pleasure of seeing what happens next.",
@@ -332,7 +333,7 @@ const entries: readonly Entry[] = [
     release: { ...november29Release, modes: ["computer", "pass-and-play"], controls: "Choose your seats and use Roll die on your turn. The board moves your token and follows any snake or ladder you land on. Two to four players can share one device." },
   },
   {
-    id: "sudoku", title: "Sudoku", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"],
+    id: "sudoku", title: "Sudoku", genre: "Puzzles & Quick Play", categories: ["puzzles", "solo"], tags: ["Number placement", "Logic"],
     embedUrl: "https://games.vihar.online/sudoku/play",
     description: "Nine numbers. One clear answer. Find a little order in the grid.",
     about: "A quiet Puzzle Journal with Easy, Medium and Hard solo puzzles. Every 9 × 9 puzzle has one solution and needs logic, not arithmetic. Keep fixed graphite clues, enter blue digits and use pencil notes to narrow the possibilities. Check marks incorrect entries without filling them; Hint fills one cell and labels the attempt as assisted. Pause hides the grid and stops active time. Unfinished puzzles return paused, and completed attempts keep separate assisted, unassisted and restarted records on this device when browser storage is available. No account or download is required.",
@@ -346,7 +347,7 @@ const entries: readonly Entry[] = [
     },
   },
   {
-    id: "tic-tac-toe", title: "Tic-Tac-Toe", genre: "Puzzles & Quick Play", categories: ["puzzles"],
+    id: "tic-tac-toe", title: "Tic-Tac-Toe", genre: "Board & Table", categories: ["board-table"], tags: ["Strategy", "Three in a row"],
     embedUrl: "https://games.vihar.online/tic-tac-toe/play",
     description: "A familiar doodle. A friendly challenge. Just one more round.",
     about: "A ruled notebook, nine squares and two familiar marks. Play an Easy, Medium or Hard computer, or pass the notebook to a friend on the same device. Choose your marks, block a line and try another round. The notebook keeps your session score and saves your last page on this device when browser storage is available.",
@@ -380,4 +381,8 @@ export function getQuickPlayGame(id: string) {
 
 export function releasedQuickPlayGames() {
   return quickPlayGames.filter((game) => game.release.status === "playable");
+}
+
+export function quickPlayLabels(game: QuickPlayGame) {
+  return [...game.tags, ...(game.release.status === "playable" ? game.release.modes.map((mode) => quickPlayModes[mode]) : [])];
 }
